@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Needs | Smart Serve</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.6)
+      ),
+      url("https://images.unsplash.com/photo-1514516870926-206bfa0f5f98");
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      color: black;
+      padding: 25px;
+      border-radius: 14px;
+      width: 380px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .section {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      height: 60px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      resize: none;
+      font-family: Arial, sans-serif;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #ff6f00;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #e65100;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🍽 Customer Food Preferences</h2>
+
+  <!-- SPICE LEVEL -->
+  <div class="section">
+    <strong>Spice Level</strong>
+    <label><input type="radio" name="spice" value="Mild"> Mild</label>
+    <label><input type="radio" name="spice" value="Medium"> Medium</label>
+    <label><input type="radio" name="spice" value="Spicy"> Spicy</label>
+    <label><input type="radio" name="spice" value="Extra Spicy"> Extra Spicy</label>
+  </div>
+
+  <!-- TASTE -->
+  <div class="section">
+    <strong>Taste Preference</strong>
+    <label><input type="checkbox" value="Sweet"> Sweet</label>
+    <label><input type="checkbox" value="Salty"> Salty</label>
+    <label><input type="checkbox" value="Sour"> Sour</label>
+  </div>
+
+  <!-- SPECIAL NEEDS -->
+  <div class="section">
+    <strong>Special Needs</strong>
+    <label><input type="checkbox" value="No Onion"> No Onion</label>
+    <label><input type="checkbox" value="No Garlic"> No Garlic</label>
+    <label><input type="checkbox" value="Less Oil"> Less Oil</label>
+    <label><input type="checkbox" value="Jain Food"> Jain Food</label>
+  </div>
+
+  <!-- OPINION BOX -->
+  <div class="section">
+    <strong>Your Opinion / Special Instructions</strong>
+    <textarea id="opinion" placeholder="Example: Make it extra spicy for one person..."></textarea>
+  </div>
+
+  <button onclick="sendToCook()">Continue</button>
+</div>
+
+<script>
+  function sendToCook() {
+    const spice = document.querySelector('input[name="spice"]:checked');
+    const checks = document.querySelectorAll('input[type="checkbox"]:checked');
+    const opinionText = document.getElementById("opinion").value.trim();
+
+    let customerNeeds = {
+      spiceLevel: spice ? spice.value : "Not selected",
+      preferences: [],
+      opinion: opinionText || "No special instruction"
+    };
+
+    checks.forEach(c => customerNeeds.preferences.push(c.value));
+
+    // Save for cook.html
+    localStorage.setItem("customerNeeds", JSON.stringify(customerNeeds));
+
+    // Redirect
+    window.location.href = "cook.html";
+  }
+</script>
+
+</body>
+</html>

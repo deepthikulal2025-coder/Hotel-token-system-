@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cook Dashboard</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(#ede7f6,#d1c4e9);
+}
+
+h1{
+  text-align:center;
+  margin:15px 0;
+}
+
+.bag{
+  width:90%;
+  max-width:420px;
+  margin:20px auto;
+  background:#fff;
+  border-radius:20px 20px 15px 15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  padding:20px;
+  position:relative;
+}
+
+.bag::before{
+  content:"";
+  width:120px;
+  height:40px;
+  border:4px solid #5e35b1;
+  border-bottom:none;
+  border-radius:60px 60px 0 0;
+  position:absolute;
+  top:-40px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+ul{padding-left:20px;}
+li{margin-bottom:6px;}
+</style>
+</head>
+
+<body>
+
+<h1>🧾 New Order</h1>
+
+<div class="bag" id="orderBox"></div>
+
+<script>
+const box=document.getElementById("orderBox");
+const data=JSON.parse(localStorage.getItem("orderData"));
+
+if(!data){
+  box.innerHTML="<p>No order found</p>";
+}else{
+  let html=`<p><b>Token:</b> ${data.token}</p><ul>`;
+  data.items.forEach(i=>{
+    html+=`<li>${i.name} × ${i.quantity} = ₹${i.amount}</li>`;
+  });
+  html+=`</ul>
+  <p><b>Total:</b> ₹${data.total}</p>
+  <p><b>Time:</b> ${data.time}</p>`;
+  box.innerHTML=html;
+}
+</script>
+
+</body>
+</html>
